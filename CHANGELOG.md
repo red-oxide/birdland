@@ -13,6 +13,15 @@ Unreleased. Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
 
+### 2026-11-28
+
+#### Changed
+
+- Nix inputs are pinned with [tack](https://github.com/manic-systems/tack) in
+  `.tack/` instead of flake inputs, and `flake.lock` is gone. Flakes using
+  Birdland should drop any `birdland.inputs.*.follows`. A daily `update-pins`
+  workflow (`tack update`) replaces `update-flake-lock`.
+
 ### 2026-11-27
 
 #### Added

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+# SPDX-License-Identifier: GPL-3.0-only
+
+# tack pins. `tack update` relocks pins.lock.json; nix only reads the lock.
+# https://github.com/manic-systems/tack
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable"
+
+[inputs.base24-themes]
+follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
+url     = "github:red-oxide/base24-themes"
+
+[inputs.devfmt]
+follows = { nixpkgs = "nixpkgs" }
+url     = "github:red-oxide/devfmt"
+
+# Only for the flake check that evaluates the Home Manager module; the module
+# itself doesn't use it.
+[inputs.home-manager]
+follows = { nixpkgs = "nixpkgs" }
+url     = "github:nix-community/home-manager"
+
+# For the wrapper modules (wrapperModules.*, wrappers.*).
+[inputs.nix-wrapper-modules]
+follows = { nixpkgs = "nixpkgs" }
+url     = "github:nix-community/nix-wrapper-modules"
+
+[inputs.quickshell]
+follows = { nixpkgs = "nixpkgs" }
+url     = "git+https://git.outfoxxed.me/outfoxxed/quickshell"
+
+# Shares devfmt's flake-parts and treefmt-nix instead of locking a second set.
+[inputs.qml-niri]
+follows = { flake-parts = "devfmt/flake-parts", nixpkgs = "nixpkgs", quickshell = "quickshell", treefmt-nix = "devfmt/treefmt-nix" }
+url     = "github:imiric/qml-niri/main"

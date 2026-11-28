@@ -13,51 +13,24 @@
     ];
   };
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    base24-themes = {
-      url = "github:red-oxide/base24-themes";
-      inputs = {
-        devfmt.follows = "devfmt";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
-    devfmt = {
-      url = "github:red-oxide/devfmt";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Only for the flake check that evaluates the Home Manager module; the
-    # module itself doesn't use it.
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # The wrapper modules (wrapperModules.*, wrappers.*) are built on it.
-    nix-wrapper-modules = {
-      url = "github:nix-community/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    qml-niri = {
-      url = "github:imiric/qml-niri/main";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        quickshell.follows = "quickshell";
-        # Share devfmt's copies instead of locking a second set.
-        flake-parts.follows = "devfmt/flake-parts";
-        treefmt-nix.follows = "devfmt/treefmt-nix";
-      };
-    };
-  };
-
+  # Inputs are pinned with tack in ./.tack (pins.toml, locked by
+  # `tack update`), not here, so there is no flake.lock. A flake taking this
+  # one as an input needs no `inputs.birdland.inputs.*.follows`.
   outputs =
-    inputs:
+    { self, ... }@args:
+    let
+      pins = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      # Drop tack's own attrs so flake-parts only sees real inputs.
+      inputs =
+        removeAttrs pins [
+          "_meta"
+          "_patched"
+          "__functor"
+        ]
+        // {
+          inherit self;
+        };
+    in
     inputs.devfmt.lib.mkFlake { inherit inputs; } {
       imports = [
         (inputs.devfmt.lib.importTree ./nix)

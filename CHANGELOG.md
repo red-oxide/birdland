@@ -24,6 +24,8 @@ Unreleased. Routine flake input updates and formatting commits are left out.
 - `just update` runs tack from the dev shell, where it is a tack pin, instead of
   `nix run github:manic-systems/tack/v2.0.0`. That no longer asks to trust
   tack's `extra-substituters`, and the version moves with the other pins.
+- devfmt only formats Nix, shell, just, TOML, Markdown, JSON and YAML unless
+  told otherwise, so `nix/treefmt.nix` turns on QML.
 
 ### 2026-11-27
 

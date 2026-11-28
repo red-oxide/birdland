@@ -67,8 +67,8 @@ Add Birdland as an input to your `flake.nix`:
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     
+    # No `inputs.*.follows`: Birdland pins its own inputs with tack.
     birdland.url = "github:red-oxide/birdland";
-    # birdland.inputs.base24-themes.follows = "base24-themes";
   };
 
   outputs = { self, nixpkgs, birdland, ... }@inputs: {

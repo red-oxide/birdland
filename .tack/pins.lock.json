@@ -1,0 +1,73 @@
+{
+  "$declared": {
+    "base24-themes": "github:red-oxide/base24-themes",
+    "devfmt": "github:red-oxide/devfmt",
+    "home-manager": "github:nix-community/home-manager",
+    "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "qml-niri": "github:imiric/qml-niri/main",
+    "quickshell": "git+https://git.outfoxxed.me/outfoxxed/quickshell"
+  },
+  "base24-themes": {
+    "type": "github",
+    "owner": "red-oxide",
+    "repo": "base24-themes",
+    "rev": "8d46470381f57246ad8e608e56f6c79e8095b2c7",
+    "narHash": "sha256-+q0fVCpCegLoQb7yyGf+dd8sGc+B3n6gHF+1bMW2g04=",
+    "lastModified": 1795855164,
+    "public": true
+  },
+  "devfmt": {
+    "type": "github",
+    "owner": "red-oxide",
+    "repo": "devfmt",
+    "rev": "664022d4a28d7d76908bdf260917b07562a014e6",
+    "narHash": "sha256-Et7veXW2GzMahrjEmwdfOUfJSmifFZ1wS9sMXoPR384=",
+    "lastModified": 1795867951,
+    "public": true
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+    "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
+    "lastModified": 1795827905,
+    "public": true
+  },
+  "nix-wrapper-modules": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-wrapper-modules",
+    "rev": "dd4d2130b3e1df56837b11a9be025fcd2774030c",
+    "narHash": "sha256-F6ZSjFLSS6F3vv71/fIr7PLxQQZHuEcCIVBYDfIis2I=",
+    "lastModified": 1795484136,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "58d0d3e9d527ca7263be6a45d1f86eacdc700dab",
+    "narHash": "sha256-fD1nLSQM8tFob51/thCOr49JIAIjoqybAY27/+hwZQI=",
+    "lastModified": 1795546490,
+    "public": true
+  },
+  "qml-niri": {
+    "type": "github",
+    "owner": "imiric",
+    "repo": "qml-niri",
+    "rev": "d9e87e36ac0435b63e79f16fe591d79504dff2e9",
+    "narHash": "sha256-JZ6jLkTw3axRE7dp5DTj9WRfj8Zx4l9ZRzhHhXXakrk=",
+    "lastModified": 1792843097,
+    "public": true
+  },
+  "quickshell": {
+    "type": "git",
+    "url": "https://git.outfoxxed.me/outfoxxed/quickshell",
+    "ref": "refs/heads/master",
+    "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+    "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+    "lastModified": 1792651682
+  }
+}

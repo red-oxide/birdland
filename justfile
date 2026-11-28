@@ -3,6 +3,9 @@
 
 set dotenv-load := false
 
+# Every input is a tack pin (.tack/pins.toml); nixpkgs only packages tack 1.0.x
+tack := "nix run github:manic-systems/tack/v2.0.0 --"
+
 # List available recipes
 default:
     @just --list
@@ -67,13 +70,13 @@ fmt:
 fmt-check:
     nix build --no-link ".#checks.$(nix eval --impure --raw --expr builtins.currentSystem).treefmt"
 
-# Update all flake inputs
+# Update every tack pin (.tack/pins.toml)
 update:
-    nix flake update
+    {{ tack }} update
 
-# Update a specific flake input
-update-input input:
-    nix flake update {{ input }}
+# Update specific pins, e.g. `just update-input nixpkgs quickshell`
+update-input +inputs:
+    {{ tack }} update {{ inputs }}
 
 # Enter the development shell
 dev:

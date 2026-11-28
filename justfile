@@ -3,8 +3,10 @@
 
 set dotenv-load := false
 
-# Every input is a tack pin (.tack/pins.toml); nixpkgs only packages tack 1.0.x
-tack := "nix run github:manic-systems/tack/v2.0.0 --"
+# tack comes from the dev shell (pinned in .tack/pins.toml), entered unless
+# already in it
+dev := if env("IN_NIX_SHELL", "") == "" { "nix develop --command " } else { "" }
+tack := dev + "tack"
 
 # List available recipes
 default:

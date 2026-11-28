@@ -6,7 +6,8 @@
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "qml-niri": "github:imiric/qml-niri/main",
-    "quickshell": "git+https://git.outfoxxed.me/outfoxxed/quickshell"
+    "quickshell": "git+https://git.outfoxxed.me/outfoxxed/quickshell",
+    "tack": "github:manic-systems/tack"
   },
   "base24-themes": {
     "type": "github",
@@ -69,5 +70,14 @@
     "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
     "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
     "lastModified": 1792651682
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "673997981720feebb3870645932b6cfe6657db9f",
+    "narHash": "sha256-iRVnAKvQh5vC76QppovlxTklJf98EA+GYEY91loasy4=",
+    "lastModified": 1795748364,
+    "public": true
   }
 }

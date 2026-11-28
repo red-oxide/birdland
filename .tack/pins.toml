@@ -34,3 +34,8 @@ url     = "git+https://git.outfoxxed.me/outfoxxed/quickshell"
 [inputs.qml-niri]
 follows = { flake-parts = "devfmt/flake-parts", nixpkgs = "nixpkgs", quickshell = "quickshell", treefmt-nix = "devfmt/treefmt-nix" }
 url     = "github:imiric/qml-niri/main"
+
+# The `tack` CLI, for the dev shell (`just update` runs it from there).
+[inputs.tack]
+follows = { nixpkgs = "nixpkgs" }
+url     = "github:manic-systems/tack"

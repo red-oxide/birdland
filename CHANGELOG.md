@@ -21,6 +21,9 @@ Unreleased. Routine flake input updates and formatting commits are left out.
   `.tack/` instead of flake inputs, and `flake.lock` is gone. Flakes using
   Birdland should drop any `birdland.inputs.*.follows`. A daily `update-pins`
   workflow (`tack update`) replaces `update-flake-lock`.
+- `just update` runs tack from the dev shell, where it is a tack pin, instead of
+  `nix run github:manic-systems/tack/v2.0.0`. That no longer asks to trust
+  tack's `extra-substituters`, and the version moves with the other pins.
 
 ### 2026-11-27
 

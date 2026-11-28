@@ -18,6 +18,8 @@
           niri
           # notify-send, for trying Announcer
           libnotify
+          # `just update`
+          inputs.tack.packages.${system}.tack
         ];
 
         # What the packages add: the icon font, and WebP/TIFF support for

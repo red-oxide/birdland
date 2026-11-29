@@ -30,9 +30,10 @@ url     = "github:nix-community/nix-wrapper-modules"
 follows = { nixpkgs = "nixpkgs" }
 url     = "git+https://git.outfoxxed.me/outfoxxed/quickshell"
 
-# Shares devfmt's flake-parts and treefmt-nix instead of locking a second set.
+# Keeps its own flake-parts and treefmt-nix: devfmt pins with tack, so there
+# are no devfmt/flake-parts or devfmt/treefmt-nix inputs to follow.
 [inputs.qml-niri]
-follows = { flake-parts = "devfmt/flake-parts", nixpkgs = "nixpkgs", quickshell = "quickshell", treefmt-nix = "devfmt/treefmt-nix" }
+follows = { nixpkgs = "nixpkgs", quickshell = "quickshell" }
 url     = "github:imiric/qml-niri/main"
 
 # The `tack` CLI, for the dev shell (`just update` runs it from there).

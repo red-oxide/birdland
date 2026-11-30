@@ -16,6 +16,9 @@
                 username = "birdland";
                 homeDirectory = "/home/birdland";
                 stateVersion = "26.05";
+                # Home Manager and nixos-unstable bump their release numbers
+                # on different days; that warning isn't about birdland.
+                enableNixpkgsReleaseCheck = false;
               };
               programs.birdland = birdland;
             }

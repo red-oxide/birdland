@@ -13,45 +13,45 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "8d46470381f57246ad8e608e56f6c79e8095b2c7",
-    "narHash": "sha256-+q0fVCpCegLoQb7yyGf+dd8sGc+B3n6gHF+1bMW2g04=",
-    "lastModified": 1795855164,
+    "rev": "fd8ddc50530f04b0104636d632f79af72597fd7a",
+    "narHash": "sha256-1znGULYRx5+1/2STJCr1Bga1q9nBvDy4RSHmBz9k83w=",
+    "lastModified": 1796145153,
     "public": true
   },
   "devfmt": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "devfmt",
-    "rev": "864bd433077ea8a0460bbb4b3c7e9f967f5fb1f4",
-    "narHash": "sha256-ruFhJ28WscZ8lcmt8JtYoiOf/2564fn4RIjZaZMBnA8=",
-    "lastModified": 1795908343,
+    "rev": "12af2b76a3b3544e4abc48dfb03c07e9cae5d617",
+    "narHash": "sha256-nP3D4mHUvJfePvEK65LppgVx82mGQzSWoNrlFXCHijw=",
+    "lastModified": 1796140449,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
-    "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
-    "lastModified": 1795827905,
+    "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+    "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
+    "lastModified": 1796066311,
     "public": true
   },
   "nix-wrapper-modules": {
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "dd4d2130b3e1df56837b11a9be025fcd2774030c",
-    "narHash": "sha256-F6ZSjFLSS6F3vv71/fIr7PLxQQZHuEcCIVBYDfIis2I=",
-    "lastModified": 1795484136,
+    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
+    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
+    "lastModified": 1796137493,
     "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "58d0d3e9d527ca7263be6a45d1f86eacdc700dab",
-    "narHash": "sha256-fD1nLSQM8tFob51/thCOr49JIAIjoqybAY27/+hwZQI=",
-    "lastModified": 1795546490,
+    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+    "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+    "lastModified": 1795911899,
     "public": true
   },
   "qml-niri": {
@@ -75,9 +75,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "673997981720feebb3870645932b6cfe6657db9f",
-    "narHash": "sha256-iRVnAKvQh5vC76QppovlxTklJf98EA+GYEY91loasy4=",
-    "lastModified": 1795748364,
+    "rev": "cf30607239a0d731da1dae82926d39bc5d210c60",
+    "narHash": "sha256-X7VJW0G+I2L3glAcbgDkzPgXSOMZ2KXo1Rdnm/w3ETk=",
+    "lastModified": 1796066984,
     "public": true
   }
 }

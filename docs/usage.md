@@ -3,6 +3,36 @@ SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
 SPDX-License-Identifier: GPL-3.0-only
 -->
 
+## NixOS Module Usage
+
+`nixosModules.default` takes the same `programs.birdland` options as the Home
+Manager module (next to `programs.birdland.gate`), for every user on the
+machine. Each app is installed as its wrapper (`wrapperModules`), with the
+settings in its environment rather than in Home Manager's session variables:
+
+```nix
+{ inputs, pkgs, ... }: {
+  imports = [ inputs.birdland.nixosModules.default ];
+
+  programs.birdland = {
+    enable = true;
+    systemd.enable = true; # systemd user units, for every user's graphical session
+    theme.scheme = "birdland";
+    bullpen.enable = true;
+    tarp.enable = true;
+    # ...the rest as below
+  };
+}
+```
+
+What's different from the Home Manager module:
+
+- Tarp's idle locking runs as the `birdland-swayidle` user unit, since NixOS
+  has no swayidle service.
+- A `tarp.pamService` other than `login` gets its PAM service created.
+- There's no check for another notification daemon; don't run one alongside
+  `announcer`.
+
 ## Home Manager Module Usage
 
 Import the Home Manager module provided by the flake and enable the suite. It is

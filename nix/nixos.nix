@@ -41,6 +41,9 @@
       );
     in
     {
+      # The rest of programs.birdland: the apps themselves (nix/nixos-suite.nix).
+      imports = [ self.nixosModules.suite ];
+
       options.programs.birdland.gate = {
         enable = lib.mkEnableOption "the Gate greeter, run by greetd inside cage";
 

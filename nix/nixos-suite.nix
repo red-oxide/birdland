@@ -25,9 +25,7 @@
 
       # Every app gets the same settings, as the wrappers expect.
       settings = removeAttrs cfg [ "gate" ];
-      wrapped = lib.mapAttrs (
-        name: _: self.wrappers.${name}.wrap { inherit pkgs settings; }
-      ) enabledApps;
+      wrapped = lib.mapAttrs (name: _: self.wrappers.${name}.wrap { inherit pkgs settings; }) enabledApps;
 
       session = {
         partOf = [ "graphical-session.target" ];
@@ -37,25 +35,26 @@
         unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
       };
 
-      tarp = cfg.tarp;
-      swayidleArgs =
-        [ "-w" ]
-        ++ lib.optionals (tarp.lockAfter != null) [
-          "timeout"
-          (toString (tarp.lockAfter * 60))
-          "${tarpLock}"
-        ]
-        ++ lib.optionals (tarp.screenOffAfter != null) [
-          "timeout"
-          (toString (tarp.screenOffAfter * 60))
-          "${lib.getExe wrapped.tarp} ipc call tarp screenOff"
-        ]
-        ++ [
-          "before-sleep"
-          "${tarpLock}"
-          "lock"
-          "${tarpLock}"
-        ];
+      inherit (cfg) tarp;
+      swayidleArgs = [
+        "-w"
+      ]
+      ++ lib.optionals (tarp.lockAfter != null) [
+        "timeout"
+        (toString (tarp.lockAfter * 60))
+        "${tarpLock}"
+      ]
+      ++ lib.optionals (tarp.screenOffAfter != null) [
+        "timeout"
+        (toString (tarp.screenOffAfter * 60))
+        "${lib.getExe wrapped.tarp} ipc call tarp screenOff"
+      ]
+      ++ [
+        "before-sleep"
+        "${tarpLock}"
+        "lock"
+        "${tarpLock}"
+      ];
     in
     {
       options.programs.birdland = b.options;

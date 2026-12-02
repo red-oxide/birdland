@@ -33,6 +33,11 @@
         wantedBy = [ "graphical-session.target" ];
         # Wayland apps; skip them outside a Wayland session.
         unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
+        # Keep the session's PATH (imported by the compositor), as the Home
+        # Manager units do: NixOS's default path would replace it with
+        # coreutils and friends, and the commands the apps run (bullpen's
+        # feeds command, tarp's helpers) would not be found.
+        enableDefaultPath = false;
       };
 
       inherit (cfg) tarp;

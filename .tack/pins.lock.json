@@ -13,27 +13,27 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "fd8ddc50530f04b0104636d632f79af72597fd7a",
-    "narHash": "sha256-1znGULYRx5+1/2STJCr1Bga1q9nBvDy4RSHmBz9k83w=",
-    "lastModified": 1796145153,
+    "rev": "5b77270346871437c7de976545014e8fc70fc033",
+    "narHash": "sha256-2vcNzEsYXUIhLvSYpUa1fIV22bBlH4B/9hoqMGarDqY=",
+    "lastModified": 1796215942,
     "public": true
   },
   "devfmt": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "devfmt",
-    "rev": "12af2b76a3b3544e4abc48dfb03c07e9cae5d617",
-    "narHash": "sha256-nP3D4mHUvJfePvEK65LppgVx82mGQzSWoNrlFXCHijw=",
-    "lastModified": 1796140449,
+    "rev": "5e223a7aef9c572bb5a3bacbaecf421bf19c5f78",
+    "narHash": "sha256-SuOZEs9bJIPIeMp5a6WQRtVjCkOY2jCGjLliYefompw=",
+    "lastModified": 1796156640,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
-    "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
-    "lastModified": 1796066311,
+    "rev": "295f61acff826eaff102259e13a929d6d35bea12",
+    "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
+    "lastModified": 1796206379,
     "public": true
   },
   "nix-wrapper-modules": {
@@ -49,9 +49,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-    "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
-    "lastModified": 1795911899,
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880,
     "public": true
   },
   "qml-niri": {

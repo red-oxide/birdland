@@ -13,27 +13,27 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "5b77270346871437c7de976545014e8fc70fc033",
-    "narHash": "sha256-2vcNzEsYXUIhLvSYpUa1fIV22bBlH4B/9hoqMGarDqY=",
-    "lastModified": 1796215942,
+    "rev": "b73fc2d4f694b49d381215aa99edd775f947d90e",
+    "narHash": "sha256-9WSm3KPrc5dIQgP08UjWXeBqlWEG/BM0YPCf42+/xDY=",
+    "lastModified": 1796251537,
     "public": true
   },
   "devfmt": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "devfmt",
-    "rev": "5e223a7aef9c572bb5a3bacbaecf421bf19c5f78",
-    "narHash": "sha256-SuOZEs9bJIPIeMp5a6WQRtVjCkOY2jCGjLliYefompw=",
-    "lastModified": 1796156640,
+    "rev": "ad323587b070707a31fbf0c88d5dfde119947044",
+    "narHash": "sha256-dxA67wwQeoG/vs9i6QirGTGIZn0r2VeTqeQFUYwk1E0=",
+    "lastModified": 1796246498,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "295f61acff826eaff102259e13a929d6d35bea12",
-    "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
-    "lastModified": 1796206379,
+    "rev": "143473a3f5ea6e53c3b3160ea2fa1bf0d57c2440",
+    "narHash": "sha256-9a7gXi6n3D0sDrTLAxe7nPuGnORAJLEUD5RdYAnQaIs=",
+    "lastModified": 1796230872,
     "public": true
   },
   "nix-wrapper-modules": {

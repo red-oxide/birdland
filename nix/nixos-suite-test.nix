@@ -57,6 +57,8 @@
                 grep -q '^ExecStart=/nix/store/.*/bin/' ${unit app}
                 grep -q '^ConditionEnvironment=WAYLAND_DISPLAY' ${unit app}
                 grep -q '^WantedBy=graphical-session.target' ${unit app}
+                # No PATH of its own: the session's is used.
+                ! grep -q 'PATH=' ${unit app}
               '')
               [
                 "announcer"

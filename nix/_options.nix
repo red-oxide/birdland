@@ -12,7 +12,7 @@ in
     type = types.either (types.enum (builtins.attrNames base24.themes)) (types.attrsOf types.str);
     default = "birdland";
     description = ''
-      Name of a theme bundled with base24-themes, or a custom Base16/Base24
+      Name of a theme bundled with twinight, or a custom Base16/Base24
       theme: an attrset of base00–base17 as six hex digits without "#".
     '';
   };

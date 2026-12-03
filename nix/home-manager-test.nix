@@ -73,7 +73,7 @@
       # A custom theme attrset and font instead of a bundled theme name.
       customTheme = home {
         enable = true;
-        theme.scheme = inputs.base24-themes.lib.base24.themes.birdland;
+        theme.scheme = inputs.twinight.lib.base24.themes.birdland;
         font = {
           family = "Sans";
           package = null;

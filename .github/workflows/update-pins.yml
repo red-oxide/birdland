@@ -3,7 +3,7 @@
 
 name: Update tack pins
 
-# Every input (nixpkgs, base24-themes, devfmt, home-manager,
+# Every input (nixpkgs, twinight, devfmt, home-manager,
 # nix-wrapper-modules, quickshell, qml-niri) is a tack pin in .tack/pins.toml.
 # Relock them daily and commit the new lock to master when anything moved.
 

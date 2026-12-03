@@ -11,7 +11,7 @@
     let
       qsPkg = inputs.quickshell.packages.${system}.default;
       niriPlugin = inputs.qml-niri.packages.${system}.default;
-      base24 = inputs.base24-themes.lib.base24;
+      base24 = inputs.twinight.lib.base24;
 
       # Overridable so the Home Manager module can rebuild an app with the
       # user's theme and font: `bullpen.override { theme = ...; }`.

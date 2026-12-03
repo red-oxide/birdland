@@ -7,9 +7,9 @@
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/nixos-unstable"
 
-[inputs.base24-themes]
+[inputs.twinight]
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
-url     = "github:red-oxide/base24-themes"
+url     = "github:red-oxide/twinight"
 
 [inputs.devfmt]
 follows = { nixpkgs = "nixpkgs" }

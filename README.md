@@ -16,7 +16,7 @@ A modular, highly customizable desktop shell suite built with
 [Quickshell](https://github.com/outfoxxed/quickshell) and managed entirely
 through Nix Flakes and Home Manager. Designed with native support for the
 [Niri](https://github.com/YaLTeR/niri) compositor and dynamically themed via
-[base24-themes](https://github.com/red-oxide/base24-themes).
+[twinight](https://github.com/red-oxide/twinight).
 
 > [!NOTE]
 > Birdland is in its early days. Expect rough edges, and options and behavior

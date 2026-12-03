@@ -4,7 +4,7 @@
   perSystem =
     { pkgs, system, ... }:
     let
-      base24 = inputs.base24-themes.lib.base24;
+      base24 = inputs.twinight.lib.base24;
       niriPlugin = inputs.qml-niri.packages.${system}.default;
       themeQml = pkgs.writeText "Base24Colors.qml" (base24.toQml base24.themes.birdland);
     in

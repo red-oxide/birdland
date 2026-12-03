@@ -24,7 +24,10 @@
               enable = true;
               systemd.enable = true;
               theme.scheme = "birdland";
-              bullpen.enable = true;
+              bullpen = {
+                enable = true;
+                feeds.server = "https://rss.example.org";
+              };
               dugout.enable = true;
               lineup = {
                 enable = true;
@@ -70,6 +73,8 @@
                 "tarp"
               ]
             }
+            # The feeds indicator gets the pressbox server.
+            grep -q 'rss.example.org' "$(sed -n 's/^ExecStart=//p' ${unit "bullpen"})"
             # The wrapped app carries its settings.
             grep -q OUTFIELD_CONFIG "$(sed -n 's/^ExecStart=//p' ${unit "outfield"})"
             # Tarp's extra unit settings still apply.

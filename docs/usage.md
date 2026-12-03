@@ -188,6 +188,8 @@ same thing as an importable module, to extend in your own wrapper.
 | `programs.birdland.bullpen.feeds.command` | string | `"xdg-terminal-exec pressbox"` | Shell command run by clicking the `feeds` indicator. |
 | `programs.birdland.bullpen.feeds.interval` | integer | `120` | Seconds between unread-count checks. |
 | `programs.birdland.bullpen.feeds.notifications` | boolean | `true` | Notify when new feed items arrive. |
+| `programs.birdland.bullpen.feeds.server` | null or string | `null` | pressbox server URL; null reads it from pressbox's `client.json`. |
+| `programs.birdland.bullpen.feeds.tokenFile` | null or string | `null` | File holding the pressbox token; null uses the one `pressbox pair` saved. |
 | `programs.birdland.dugout.enable` | boolean | `false` | Enable the Dugout app launcher. |
 | `programs.birdland.lineup.enable` | boolean | `false` | Enable the Lineup favorite apps dock. |
 | `programs.birdland.lineup.position` | enum | `"bottom"` | Screen edge (`top`, `bottom`, `left`, `right`). |

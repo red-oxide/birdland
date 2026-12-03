@@ -27,8 +27,8 @@ settings in its environment rather than in Home Manager's session variables:
 
 What's different from the Home Manager module:
 
-- Tarp's idle locking runs as the `birdland-swayidle` user unit, since NixOS
-  has no swayidle service.
+- Tarp's idle locking runs as the `birdland-swayidle` user unit, since NixOS has
+  no swayidle service.
 - A `tarp.pamService` other than `login` gets its PAM service created.
 - There's no check for another notification daemon; don't run one alongside
   `announcer`.
@@ -49,7 +49,7 @@ configurations:
     enable = true;
     systemd.enable = true; # Manages apps as graphical-session systemd services
 
-    # A theme bundled with base24-themes, or a custom attribute set
+    # A theme bundled with twinight, or a custom attribute set
     theme.scheme = "birdland";
 
     font = {
@@ -170,7 +170,7 @@ same thing as an importable module, to extend in your own wrapper.
 | :----------------------------------------------- | :--------------------- | :------------------------------ | :--------------------------------------------------------------------------------------------------------------- |
 | `programs.birdland.enable` | boolean | `false` | Enable the Birdland Quickshell suite. |
 | `programs.birdland.systemd.enable` | boolean | `false` | Run suite components as user systemd services. |
-| `programs.birdland.theme.scheme` | theme name / attrs | `"birdland"` | Bundled base24-themes theme name, or a custom theme attribute set. |
+| `programs.birdland.theme.scheme` | theme name / attrs | `"birdland"` | Bundled twinight theme name, or a custom theme attribute set. |
 | `programs.birdland.font.family` | string | `"Inter"` | Default font family for the apps. |
 | `programs.birdland.font.package` | package | `pkgs.inter` | Nix package for the font. |
 | `programs.birdland.bullpen.enable` | boolean | `false` | Enable the Bullpen status bar. |

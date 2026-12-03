@@ -14,7 +14,7 @@
       system = pkgs.stdenv.hostPlatform.system;
       shared = import ./_options.nix {
         inherit lib;
-        base24 = inputs.base24-themes.lib.base24;
+        base24 = inputs.twinight.lib.base24;
       };
       theme = shared.resolveTheme cfg.theme.scheme;
       gate = self.packages.${system}.gate.override {

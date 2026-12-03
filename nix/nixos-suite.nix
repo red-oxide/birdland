@@ -18,7 +18,7 @@
       cfg = config.programs.birdland;
       b = import ./_apps.nix {
         inherit lib pkgs cfg;
-        base24 = inputs.base24-themes.lib.base24;
+        base24 = inputs.twinight.lib.base24;
         birdlandPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
       };
       inherit (b) enabledApps tarpLock;

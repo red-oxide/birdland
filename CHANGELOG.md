@@ -13,6 +13,14 @@ Unreleased. Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
 
+### 2026-12-03
+
+#### Changed
+
+- base24-themes is now twinight: the input is `twinight`
+  (`github:red-oxide/twinight`), so a `follows` for it is now
+  `twinight = "twinight"`.
+
 ### 2026-12-02
 
 #### Added

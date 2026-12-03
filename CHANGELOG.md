@@ -13,6 +13,24 @@ Unreleased. Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
 
+### 2026-12-02
+
+#### Added
+
+- `nixosModules.default` takes the Home Manager module's `programs.birdland`
+  options too: each app is installed as its wrapper and, with `systemd.enable`,
+  runs as a user unit in every user's graphical session. Tarp's idle locking is
+  the `birdland-swayidle` unit, and a `tarp.pamService` other than `login` gets
+  its PAM service.
+- `bullpen.feeds.server` and `bullpen.feeds.tokenFile`, for a feeds indicator
+  without pressbox's `client.json` (which only pressbox's Home Manager module
+  writes).
+
+#### Fixed
+
+- The NixOS module's user units keep the session's `PATH`, so the feeds
+  indicator's command can start pressbox.
+
 ### 2026-11-28
 
 #### Changed

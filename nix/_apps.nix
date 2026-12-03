@@ -181,6 +181,26 @@ let
             default = true;
             description = "Send a notification when new feed items arrive.";
           };
+          server = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            example = "https://rss.example.org";
+            description = ''
+              URL of the pressbox server. Null reads it from pressbox's
+              ~/.config/pressbox/client.json, as pressbox's Home Manager module
+              writes it; set it when nothing writes that file (pressbox's
+              wrappers, for one).
+            '';
+          };
+          tokenFile = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            example = "/run/secrets/pressbox-token";
+            description = ''
+              File holding the pressbox API token. Null uses the one
+              `pressbox pair` saved (or client.json's `tokenFile`).
+            '';
+          };
         };
       };
       sessionVariables = {
@@ -206,7 +226,14 @@ let
         lib.optionalAttrs (cfg.bullpen.weather.latitude != null && cfg.bullpen.weather.longitude != null)
           {
             BULLPEN_WEATHER_LOCATION = "${toString cfg.bullpen.weather.latitude},${toString cfg.bullpen.weather.longitude}";
-          };
+          }
+      # The feeds indicator reads these before pressbox's client.json.
+      // lib.optionalAttrs (cfg.bullpen.feeds.server != null) {
+        PRESSBOX_SERVER = cfg.bullpen.feeds.server;
+      }
+      // lib.optionalAttrs (cfg.bullpen.feeds.tokenFile != null) {
+        PRESSBOX_TOKEN_FILE = cfg.bullpen.feeds.tokenFile;
+      };
     };
     dugout = {
       description = "Dugout App Launcher for Niri";

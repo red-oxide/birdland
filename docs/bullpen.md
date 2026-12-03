@@ -52,7 +52,9 @@ The `feeds` indicator shows unread items on a
 and token from pressbox's own client files, `~/.config/pressbox/client.json`
 (written by pressbox's Home Manager module) and the token saved by
 `pressbox pair`, so there is nothing to set up in Birdland beyond adding
-`"feeds"` to a layout. It stays hidden until the machine is paired, shows a dim
+`"feeds"` to a layout. If nothing writes `client.json` (pressbox's wrappers
+don't), set `feeds.server`, and `feeds.tokenFile` if the token isn't the paired
+one. It stays hidden until the machine is paired, shows a dim
 icon when everything is read, and a red `!` when the server can't be reached or
 rejects the token. With `feeds.notifications`, new items also send a
 notification (shown by Announcer, if you use it).

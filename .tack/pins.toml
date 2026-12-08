@@ -26,9 +26,12 @@ url     = "github:nix-community/home-manager"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/nix-wrapper-modules"
 
+# quickshell's GitHub mirror of git.outfoxxed.me, which went down for hours
+# (502s) and took every build that evaluates birdland with it. GitHub also
+# serves a tarball, quicker than a git clone.
 [inputs.quickshell]
 follows = { nixpkgs = "nixpkgs" }
-url     = "git+https://git.outfoxxed.me/outfoxxed/quickshell"
+url     = "github:quickshell-mirror/quickshell"
 
 # Keeps its own flake-parts and treefmt-nix: devfmt pins with tack, so there
 # are no devfmt/flake-parts or devfmt/treefmt-nix inputs to follow.

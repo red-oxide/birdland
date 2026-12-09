@@ -5,7 +5,7 @@
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "qml-niri": "github:imiric/qml-niri/main",
-    "quickshell": "git+https://git.outfoxxed.me/outfoxxed/quickshell",
+    "quickshell": "github:quickshell-mirror/quickshell",
     "tack": "github:manic-systems/tack",
     "twinight": "github:red-oxide/twinight"
   },
@@ -55,12 +55,13 @@
     "public": true
   },
   "quickshell": {
-    "type": "git",
-    "url": "https://git.outfoxxed.me/outfoxxed/quickshell",
-    "ref": "refs/heads/master",
+    "type": "github",
+    "owner": "quickshell-mirror",
+    "repo": "quickshell",
     "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
     "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
-    "lastModified": 1792651682
+    "lastModified": 1792651682,
+    "public": true
   },
   "tack": {
     "type": "github",

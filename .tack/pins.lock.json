@@ -13,9 +13,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "devfmt",
-    "rev": "c66ac58d424e6d152cad263c4a5b43772a9efb9b",
-    "narHash": "sha256-lxDCo2aI1AOalm/A1RK8nnxLAZ9EFQobg9Lysmp9/u0=",
-    "lastModified": 1796814047,
+    "rev": "36575069c163d5c2079fc783638371300e3ea715",
+    "narHash": "sha256-uiLdI4xGh9DIcW37nhpjTpK6cpxm75c+NbvlYhUJQbU=",
+    "lastModified": 1796912102,
     "public": true
   },
   "home-manager": {
@@ -67,18 +67,18 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "ddeb38a19587b5054a16ded40305b8984896ba2b",
-    "narHash": "sha256-iadHF9f6yQJQZpzGoK+1jls+yaGDZ/Ob6rpDVsbbH7c=",
-    "lastModified": 1796673811,
+    "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
+    "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
+    "lastModified": 1796864130,
     "public": true
   },
   "twinight": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "twinight",
-    "rev": "1645944b0e08a38266ae7efd3deddd34bbedef1e",
-    "narHash": "sha256-Hze1cXCMHXDNknGJbTHYLk3Yw2SQhO+jCUy+6CSyQ8w=",
-    "lastModified": 1796819228,
+    "rev": "40e7942fe32b2d798c3be230f2f4cb56d5d10146",
+    "narHash": "sha256-U33JlHb9y86eGmB+wHLrwPCAjeAQvs4yJnx5twBetqs=",
+    "lastModified": 1796915359,
     "public": true
   }
 }

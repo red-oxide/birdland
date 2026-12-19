@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 # Takes the website's screenshots of the apps in a NixOS VM
-# (nix/screenshots.nix) and keeps them as an artifact, to unpack into
-# site/static/screenshots. Run it by hand after a change to how an app looks.
+# (nix/screenshots.nix) and commits the ones that changed to the branch it runs
+# on. It runs on pull requests that change how they are taken; after a change to
+# how an app looks, run it by hand on that branch.
 name: Screenshots
 
 on:
@@ -16,13 +17,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: screenshots-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   screenshots:
     runs-on: ubuntu-latest
+    # A fork's pull request gets no write access, so there is nothing to commit
+    # to.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
@@ -34,10 +46,13 @@ jobs:
           skipPush: true
 
       - name: Take the screenshots
-        run: nix build .#site-screenshots --print-build-logs
+        run: |
+          nix build .#site-screenshots --print-build-logs
+          install -m644 -Dt site/static/screenshots result/*.png
 
-      - name: Upload them
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      # A commit made with GITHUB_TOKEN doesn't start other workflows.
+      - name: Commit the new ones
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          name: screenshots
-          path: result/*.png
+          commit_message: "chore(site): update screenshots"
+          file_pattern: site/static/screenshots/*.png

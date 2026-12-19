@@ -3,7 +3,7 @@
 
 # The website's screenshots (site/static/screenshots), taken of the real apps
 # in a NixOS VM: `just site-screenshots` builds them and copies them in, and
-# .github/workflows/screenshots.yml does the same in CI. Each is taken in
+# .github/workflows/screenshots.yml commits them from CI. Each is taken in
 # Birdland and Birdland Light, so the site can follow the reader's color scheme.
 { self, inputs, ... }:
 {
@@ -392,13 +392,24 @@
     {
       packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         site-screenshots =
-          pkgs.runCommand "birdland-site-screenshots" { nativeBuildInputs = [ pkgs.oxipng ]; }
+          pkgs.runCommand "birdland-site-screenshots"
+            {
+              nativeBuildInputs = [
+                pkgs.imagemagick
+                pkgs.oxipng
+              ];
+            }
             ''
               mkdir $out
               cp ${
                 lib.concatMapStringsSep " " (test: "${test}/*.png") (lib.attrValues (lib.mapAttrs shoot variants))
               } $out/
               chmod -R u+w $out
+              # Close-ups of the bar and the dock.
+              for variant in ${toString (lib.attrNames variants)}; do
+                magick $out/desktop-$variant.png -crop 1280x48+0+0 +repage $out/bullpen-$variant.png
+                magick $out/desktop-$variant.png -crop 640x90+320+710 +repage $out/lineup-$variant.png
+              done
               oxipng --opt 4 --strip all $out/*.png
             '';
       };

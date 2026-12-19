@@ -54,3 +54,47 @@
   font-family: var(--font-mono);
   font-size: 0.875rem;
 }
+
+// Wide tables scroll by themselves instead of widening the page.
+.content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+// Option tables (name, type, default, description) become a list of options
+// on a narrow screen.
+@media (max-width: 48rem) {
+  .content table:has(th:nth-child(4)) {
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+      border: 0;
+    }
+
+    tr {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--background-highlight);
+    }
+
+    td {
+      padding: 0.125rem 0.75rem;
+    }
+
+    td:nth-child(2),
+    td:nth-child(3) {
+      display: inline-block;
+      color: var(--foreground-muted);
+      font-size: 0.875rem;
+    }
+
+    td:nth-child(3)::before {
+      content: "default ";
+    }
+  }
+}

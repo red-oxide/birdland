@@ -113,4 +113,4 @@ site-update-rivet:
 # Take the website's screenshots again, in a NixOS VM (needs KVM)
 site-screenshots:
     nix build .#site-screenshots
-    install -m644 result/*.png site/static/screenshots/
+    install -m644 -Dt site/static/screenshots result/*.png

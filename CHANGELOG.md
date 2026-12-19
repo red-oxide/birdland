@@ -13,6 +13,17 @@ Unreleased. Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
 
+### 2026-12-19
+
+#### Added
+
+- A website at [birdland.red-oxide.org](https://birdland.red-oxide.org), built
+  from `site/` with Zola and the rivet theme: a guide from installing Birdland
+  to setting up each app, and reference pages rendered from `docs/`.
+  `just site-serve` previews it.
+- Screenshots of every app for the website, taken in a NixOS VM in Birdland and
+  Birdland Light with `just site-screenshots`.
+
 ### 2026-12-03
 
 #### Changed

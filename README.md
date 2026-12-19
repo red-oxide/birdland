@@ -22,6 +22,8 @@ through Nix Flakes and Home Manager. Designed with native support for the
 > Birdland is in its early days. Expect rough edges, and options and behavior
 > that may change between versions.
 
+**[Setup guide and reference: birdland.red-oxide.org →](https://birdland.red-oxide.org)**
+
 **[Usage & configuration options →](./docs/usage.md)**
 
 **[Theming →](./docs/theming.md)**
@@ -99,6 +101,10 @@ Gate needs greetd to log in; run outside it, it shows a warning and the screen.
 Entering the shell generates the default theme into
 `modules/theme/Base24Colors.qml` (gitignored) and puts the repo root on
 `QML2_IMPORT_PATH`, so `import modules.theme` resolves.
+
+The website is in `site/`: `just site-serve` previews it, and
+`just site-screenshots` takes its screenshots again in a NixOS VM. Its reference
+pages come from `docs/`.
 
 ## License
 

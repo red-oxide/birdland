@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Takes the website's screenshots of the apps in a NixOS VM
+# (nix/screenshots.nix) and keeps them as an artifact, to unpack into
+# site/static/screenshots. Run it by hand after a change to how an app looks.
+name: Screenshots
+
+on:
+  pull_request:
+    paths:
+      - "nix/screenshots.nix"
+      - ".github/workflows/screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+
+      - name: Set up Cachix
+        uses: cachix/cachix-action@v16
+        with:
+          name: red-oxide
+          skipPush: true
+
+      - name: Take the screenshots
+        run: nix build .#site-screenshots --print-build-logs
+
+      - name: Upload them
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: result/*.png

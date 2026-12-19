@@ -22,6 +22,10 @@ precedence              = "aggregate"
 
 # The logo rendered to PNG and ICO, and the screenshots, for the website.
 [[annotations]]
-SPDX-FileCopyrightText  = "2026 Chris Palmer <chris@red-oxide.org>"
+SPDX-FileCopyrightText = "2026 Chris Palmer <chris@red-oxide.org>"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
-path                    = ["site/static/*.png", "site/static/favicon.ico", "site/static/screenshots/*.png"]
+path = [
+  "site/static/*.png",
+  "site/static/favicon.ico",
+  "site/static/screenshots/*.png",
+]

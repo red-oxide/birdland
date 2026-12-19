@@ -126,6 +126,7 @@
             prefer-no-csd
             hotkey-overlay { skip-at-startup; }
             animations { off; }
+            cursor { hide-after-inactive-ms 1000; }
             layout {
               gaps 12
               default-column-width { proportion 0.5; }
@@ -205,12 +206,14 @@
                 };
               };
               security.rtkit.enable = true;
+              # For the network indicator.
+              networking.useNetworkd = true;
               # Niri doesn't draw straight to a screen without a GPU, so it runs
               # as cage's only window, as large as the screen.
               environment = {
                 loginShellInit = ''
                   [ "$(tty)" = /dev/tty1 ] &&
-                    exec cage -- niri --config ${niriConfig} > /tmp/niri.log 2>&1
+                    exec cage -d -- niri --config ${niriConfig} > /tmp/niri.log 2>&1
                 '';
                 systemPackages = with pkgs; [
                   adwaita-icon-theme
@@ -337,25 +340,30 @@
                 # The apps draw a while after their units are up.
                 desktop.sleep(30)
                 alice("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.6")
+                # Niri hides the pointer once it has moved and then rested.
+                desktop.send_monitor_command("mouse_move 2000 2000")
                 desktop.sleep(5)
                 shot(desktop, "outfield")
 
                 spawn(f"{kitty} --title birdland.nix sh -c 'bat --plain --color=always --theme=ansi --paging=never ${demoConfig}; printf \"\\033[?25l\"; sleep infinity'")
                 windows(1)
-                spawn(f"{kitty} --title fastfetch sh -c 'fastfetch; printf \"\\033[?25l\"; sleep infinity'")
+                spawn(f"{kitty} --title fastfetch sh -c 'fastfetch --logo nixos_small --structure Title:Separator:OS:Kernel:WM:Terminal:TerminalFont:Memory:Break:Colors; printf \"\\033[?25l\"; sleep infinity'")
                 windows(2)
                 alice("niri msg action focus-column-left")
                 desktop.sleep(15)
                 shot(desktop, "desktop")
 
-                alice("birdland-dugout ipc call dugout show")
+                alice("birdland-dugout ipc call dugout toggle")
                 desktop.sleep(5)
                 desktop.send_chars("te")
                 desktop.sleep(5)
                 shot(desktop, "dugout")
+                alice("birdland-dugout ipc call dugout toggle")
+                print("SHOW SAYS", alice("birdland-dugout ipc call dugout show"))
+                print("SHOW -- SAYS", alice("birdland-dugout ipc call -- dugout show"))
                 alice("birdland-dugout ipc call dugout hide")
 
-                alice("notify-send --app-name=Calendar --icon=x-office-calendar 'First pitch at 7:05' 'Gates open in an hour.'")
+                alice("notify-send --app-name=Calculator --icon=org.gnome.Calculator 'Batting average' '27 for 81 is .333.'")
                 alice("notify-send --app-name=Files --icon=org.gnome.Nautilus 'Copy finished' '162 photos copied to Pictures.'")
                 desktop.sleep(5)
                 shot(desktop, "announcer")
@@ -407,8 +415,8 @@
               chmod -R u+w $out
               # Close-ups of the bar and the dock.
               for variant in ${toString (lib.attrNames variants)}; do
-                magick $out/desktop-$variant.png -crop 1280x48+0+0 +repage $out/bullpen-$variant.png
-                magick $out/desktop-$variant.png -crop 640x90+320+710 +repage $out/lineup-$variant.png
+                magick $out/desktop-$variant.png -crop 1280x42+0+0 +repage $out/bullpen-$variant.png
+                magick $out/desktop-$variant.png -crop 640x84+320+712 +repage $out/lineup-$variant.png
               done
               oxipng --opt 4 --strip all $out/*.png
             '';

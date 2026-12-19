@@ -3,38 +3,28 @@
 
 # Takes the website's screenshots of the apps in a NixOS VM
 # (nix/screenshots.nix) and commits the ones that changed to the branch it runs
-# on. It runs on pull requests that change how they are taken; after a change to
-# how an app looks, run it by hand on that branch.
+# on. Run it by hand, on a branch, after a change to how an app looks.
 name: Screenshots
 
 on:
-  pull_request:
-    paths:
-      - "nix/screenshots.nix"
-      - ".github/workflows/screenshots.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: screenshots-${{ github.head_ref || github.ref_name }}
+  group: screenshots-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
   screenshots:
     runs-on: ubuntu-latest
-    # A fork's pull request gets no write access, so there is nothing to commit
-    # to.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31

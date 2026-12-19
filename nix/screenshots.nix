@@ -359,9 +359,6 @@
                 desktop.sleep(5)
                 shot(desktop, "dugout")
                 alice("birdland-dugout ipc call dugout toggle")
-                print("SHOW SAYS", alice("birdland-dugout ipc call dugout show"))
-                print("SHOW -- SAYS", alice("birdland-dugout ipc call -- dugout show"))
-                alice("birdland-dugout ipc call dugout hide")
 
                 alice("notify-send --app-name=Calculator --icon=org.gnome.Calculator 'Batting average' '27 for 81 is .333.'")
                 alice("notify-send --app-name=Files --icon=org.gnome.Nautilus 'Copy finished' '162 photos copied to Pictures.'")
@@ -416,7 +413,7 @@
               # Close-ups of the bar and the dock.
               for variant in ${toString (lib.attrNames variants)}; do
                 magick $out/desktop-$variant.png -crop 1280x42+0+0 +repage $out/bullpen-$variant.png
-                magick $out/desktop-$variant.png -crop 640x84+320+712 +repage $out/lineup-$variant.png
+                magick $out/desktop-$variant.png -crop 640x74+320+726 +repage $out/lineup-$variant.png
               done
               oxipng --opt 4 --strip all $out/*.png
             '';

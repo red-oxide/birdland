@@ -94,12 +94,12 @@
         services.greetd = {
           enable = true;
           # cage shows one window on the last monitor connected; -s allows
-          # switching virtual terminals.
+          # switching virtual terminals, -d leaves out the window's title bar.
           settings.default_session.command = lib.concatStringsSep " " [
             "${pkgs.coreutils}/bin/env"
             "GATE_CONFIG=${settings}"
             "XDG_CACHE_HOME=${cacheDir}"
-            "${lib.getExe pkgs.cage} -s -m last --"
+            "${lib.getExe pkgs.cage} -s -d -m last --"
             (lib.getExe gate)
           ];
         };

@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Takes the website's screenshots of the apps in a NixOS VM
+# (nix/screenshots.nix) and commits the ones that changed to the branch it runs
+# on. Run it by hand, on a branch, after a change to how an app looks.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+
+      - name: Set up Cachix
+        uses: cachix/cachix-action@v16
+        with:
+          name: red-oxide
+          skipPush: true
+
+      - name: Take the screenshots
+        run: |
+          nix build .#site-screenshots --print-build-logs
+          install -m644 -Dt site/static/screenshots result/*.png
+
+      # A commit made with GITHUB_TOKEN doesn't start other workflows.
+      - name: Commit the new ones
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore(site): update screenshots"
+          file_pattern: site/static/screenshots/*.png

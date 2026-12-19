@@ -1,0 +1,100 @@
+// SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+// SPDX-License-Identifier: GPL-3.0-only
+
+// birdland.red-oxide.org's rules on top of rivet (extra.rivet.site_css):
+// guide steps and screenshots.
+
+.guide-step-number {
+  margin: 0 0 0.25rem;
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.guide-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--background-highlight);
+
+  .guide-next {
+    margin-left: auto;
+  }
+}
+
+.screenshot {
+  margin: 2rem 0;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--background-highlight);
+    border-radius: var(--border-radius);
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: var(--foreground-muted);
+    font-size: 0.875rem;
+  }
+}
+
+.screenshot-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  border: 2px dashed var(--background-highlight);
+  border-radius: var(--border-radius);
+  background: var(--background-secondary);
+  color: var(--foreground-muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+// Wide tables scroll by themselves instead of widening the page.
+.content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+// Option tables (name, type, default, description) become a list of options
+// on a narrow screen.
+@media (max-width: 48rem) {
+  .content table:has(th:nth-child(4)) {
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+      border: 0;
+    }
+
+    tr {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--background-highlight);
+    }
+
+    td {
+      padding: 0.125rem 0.75rem;
+    }
+
+    td:nth-child(2),
+    td:nth-child(3) {
+      display: inline-block;
+      color: var(--foreground-muted);
+      font-size: 0.875rem;
+    }
+
+    td:nth-child(3)::before {
+      content: "default ";
+    }
+  }
+}

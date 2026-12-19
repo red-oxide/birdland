@@ -1,0 +1,75 @@
+{#-
+SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+SPDX-License-Identifier: GPL-3.0-only
+-#}
+{#-
+    A reference page rendered from one of the repository's docs/*.md files,
+    fetched from GitHub at build time so docs/ stays the only copy:
+
+        [extra]
+        source = "docs/usage.md"                # path in red-oxide/birdland
+        heading = "Configuration Options"       # optional: only this "## " section
+        prefix = "programs.birdland."           # optional: left off option names
+        links = { "./announcer.md" = "@/reference/announcer.md" }
+
+    Without `heading` the page is the whole doc. Either way the first "## "
+    heading gives way to the page's own title, links named in `links` are
+    rewritten (an "@/" target becomes this site's page), and other "./" links
+    point at the file on GitHub.
+-#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+    {%- set repo = "https://github.com/red-oxide/birdland" %}
+    {%- set url = "https://raw.githubusercontent.com/red-oxide/birdland/master/" ~ page.extra.source %}
+    {%- set md = load_data(url=url, format="plain", required=false) %}
+    {%- set body = "" %}
+    {%- if md %}
+        {%- set parts = md | split(pat="\n## ") %}
+        {%- if page.extra.heading %}
+            {%- for part in parts %}
+                {%- if part is starting_with(pat=page.extra.heading ~ "\n") %}
+                    {%- set_global body = part %}
+                {%- endif %}
+            {%- endfor %}
+        {%- else %}
+            {%- set body = parts[1:] | join(sep="\n## ") %}
+        {%- endif %}
+        {#- Drop the heading's line. -#}
+        {%- set lines = body | split(pat="\n") %}
+        {%- set body = lines[1:] | join(sep="\n") %}
+        {%- for from, to in page.extra.links | default(value={}) %}
+            {%- set_global body = body | replace(from="](" ~ from ~ ")", to="](" ~ (get_url(path=to) if to is starting_with(pat="@/") else to) ~ ")") %}
+        {%- endfor %}
+        {%- set body = body | replace(from="](./", to="](" ~ repo ~ "/blob/master/docs/") %}
+        {%- if page.extra.prefix %}
+            {#- Only in tables' first column, where the names are long. -#}
+            {%- set body = body | replace(from="\n| `" ~ page.extra.prefix, to="\n| `") %}
+        {%- endif %}
+    {%- endif %}
+    <article class="page">
+        <header>
+            <h1>{{ page.title }}</h1>
+            {%- if page.description %}
+                <p class="hero-subtitle">{{ page.description }}</p>
+            {%- endif %}
+        </header>
+        {%- if body %}
+            {%- if page.content %}
+                <div class="content">{{ page.content | safe }}</div>
+            {%- endif %}
+            <div class="content">{{ body | markdown | safe }}</div>
+            <p class="meta">
+                From <a href="{{ repo }}/blob/master/{{ page.extra.source }}">{{ page.extra.source }}</a>
+                in the Birdland repository.
+            </p>
+        {%- else %}
+            <p>
+                Couldn't load this page's source; read
+                <a href="{{ repo }}/blob/master/{{ page.extra.source }}">{{ page.extra.source }}</a>
+                on GitHub.
+            </p>
+        {%- endif %}
+    </article>
+{% endblock content %}

@@ -67,9 +67,10 @@ in
 
   services.greetd = {
     enable = true;
-    # cage: -s allows switching virtual terminals, -m last uses one monitor
+    # cage: -s allows switching virtual terminals, -d leaves out the window's
+    # title bar, -m last uses one monitor
     settings.default_session.command =
-      "${pkgs.coreutils}/bin/env GATE_CONFIG=${gateConfig} XDG_CACHE_HOME=/var/cache/birdland-gate ${lib.getExe pkgs.cage} -s -m last -- ${lib.getExe gate}";
+      "${pkgs.coreutils}/bin/env GATE_CONFIG=${gateConfig} XDG_CACHE_HOME=/var/cache/birdland-gate ${lib.getExe pkgs.cage} -s -d -m last -- ${lib.getExe gate}";
   };
 
   fonts.packages = [ pkgs.nerd-fonts.symbols-only ];  # Gate's icons
@@ -89,7 +90,7 @@ installed somewhere the `greeter` user can run it:
 vt = 1
 
 [default_session]
-command = "env GATE_CONFIG=/etc/greetd/gate.json XDG_CACHE_HOME=/var/cache/birdland-gate cage -s -m last -- /usr/local/bin/birdland-gate"
+command = "env GATE_CONFIG=/etc/greetd/gate.json XDG_CACHE_HOME=/var/cache/birdland-gate cage -s -d -m last -- /usr/local/bin/birdland-gate"
 user = "greeter"
 ```
 

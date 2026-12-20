@@ -13,6 +13,14 @@ Unreleased. Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
 
+### 2026-12-20
+
+#### Fixed
+
+- Dugout's docs: `ipc call dugout show` only listed the functions, because
+  Quickshell reads `show` as its own command. They now say to write
+  `ipc call -- dugout show`.
+
 ### 2026-12-19
 
 #### Added

@@ -14,7 +14,13 @@ Mod+D { spawn "birdland-dugout" "ipc" "call" "dugout" "toggle"; }
 ```
 
 `show` and `hide` are there too, for scripts that need to open or close it
-rather than flip it.
+rather than flip it. Put `--` before the target for `show`, since otherwise
+Quickshell takes `show` as its own command and only lists the functions:
+
+```sh
+birdland-dugout ipc call -- dugout show
+birdland-dugout ipc call dugout hide
+```
 
 Type to search the installed apps. A match on the start of the name comes first,
 then a match anywhere in the name, then letters in order ("ffx" finds Firefox),

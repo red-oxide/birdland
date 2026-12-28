@@ -4,6 +4,11 @@
 # tack pins. `tack update` relocks pins.lock.json; nix only reads the lock.
 # https://github.com/manic-systems/tack
 
+# recomposable: a tack project pinning this one (ridgeline) may override
+# these pins with `follows`.
+[tack]
+recomposable = true
+
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/nixos-unstable"
 

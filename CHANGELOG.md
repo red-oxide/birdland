@@ -13,6 +13,14 @@ Unreleased. Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
 
+### 2026-12-27
+
+#### Changed
+
+- Its tack pins are marked `recomposable`, so a tack project that pins it can
+  share its own nixpkgs and devfmt with `follows` instead of a second copy (and
+  stops tracing "not marked recomposable" on every eval).
+
 ### 2026-12-20
 
 #### Fixed

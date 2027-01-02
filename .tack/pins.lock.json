@@ -13,18 +13,18 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "devfmt",
-    "rev": "1fd35b43a994f04e151b40a82252d38b8390dabc",
-    "narHash": "sha256-Cbtfk8O3rvsv+h2ZTB+RAQDE8ovtGxoQYpdPlUz8dEI=",
-    "lastModified": 1798697096,
+    "rev": "82d4d1f45053363699004b1b223ac8d8c2e2ebbd",
+    "narHash": "sha256-7Gpfqfhr1qBWMIwpMPj7eC/zG4TdN6mgW9YQAgk/wgg=",
+    "lastModified": 1798869288,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
-    "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
-    "lastModified": 1798734104,
+    "rev": "ac63180fc2341417bb311f18ef021fe1ec2dcb9c",
+    "narHash": "sha256-YA3nXMeAvFSJS+EE3YsEqKlcpqaScnBhdDHcjNKgaKI=",
+    "lastModified": 1798866172,
     "public": true
   },
   "nix-wrapper-modules": {
@@ -40,9 +40,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
-    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
-    "lastModified": 1798585937,
+    "rev": "11059ad89cac3bcc4be50a035eeceb52e0545eec",
+    "narHash": "sha256-TbqgSnCgbXo0j6r/7eFWSHj5cYQFL4CGfG7kNivfRgU=",
+    "lastModified": 1798707818,
     "public": true
   },
   "qml-niri": {
@@ -76,9 +76,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "twinight",
-    "rev": "8f27597a02c9bbdfe9e524980f724fecf0f47799",
-    "narHash": "sha256-p3HKwHvlMGKono3FNusPhByrhthnglXilXFOaLC3GvM=",
-    "lastModified": 1798703518,
+    "rev": "402123579e75f3b487d9095b589f8a16ed69c785",
+    "narHash": "sha256-fcd6XTCpt7rMyZwL36lhzIB4tZZ2ezGMhUCxeojtiKI=",
+    "lastModified": 1798875753,
     "public": true
   }
 }
